@@ -91,7 +91,7 @@ section{padding:100px 0}
 .noise-bg{position:fixed;inset:0;z-index:-1;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");background-size:200px}
 
 /* ─── HERO ─── */
-#hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:0}
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:80px}
 .hero-orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat 8s ease-in-out infinite}
 .orb-1{width:500px;height:500px;background:radial-gradient(circle,#6366f120,transparent 70%);top:-10%;left:-5%}
@@ -120,9 +120,10 @@ section{padding:100px 0}
 .stat-num{font-size:28px;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,var(--text-1),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .stat-label{font-size:12px;color:var(--text-3);margin-top:2px;font-family:var(--font-mono)}
 .hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
-.avatar-ring{width:280px;height:280px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--accent),var(--cyan),var(--violet));animation:spin-slow 8s linear infinite}
+.avatar-ring{width:280px;height:280px;border-radius:50%;padding:3px;background:conic-gradient(var(--accent),var(--cyan),var(--violet),var(--accent));animation:spin-slow 6s linear infinite}
 @keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.avatar-inner{width:100%;height:100%;border-radius:50%;background:var(--bg-2);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.avatar-inner{width:100%;height:100%;border-radius:50%;background:var(--bg-2);overflow:hidden;display:flex;align-items:center;justify-content:center;animation:spin-slow-reverse 6s linear infinite}
+@keyframes spin-slow-reverse{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
 .avatar-placeholder{font-size:80px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero-badge{position:absolute;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;white-space:nowrap;animation:badgeFloat 3s ease-in-out infinite}
 .hero-badge.b1{bottom:40px;left:-20px;animation-delay:0s}
@@ -338,7 +339,7 @@ footer{border-top:1px solid var(--border);padding:40px;text-align:center}
   .hamburger{display:flex}
   .container{padding:0 24px}
   section{padding:70px 0}
-  .hero-grid{grid-template-columns:1fr;gap:40px;padding-top:80px}
+  .hero-grid{grid-template-columns:1fr;gap:40px;padding-top:0}
   .hero-visual{order:-1}
   .avatar-ring{width:200px;height:200px}
   .hero-stats{grid-template-columns:repeat(4,1fr)}
@@ -364,6 +365,57 @@ footer{border-top:1px solid var(--border);padding:40px;text-align:center}
   .hero-btns{flex-direction:column}
   .hero-btns a{text-align:center;justify-content:center}
 }
+
+/* ─── ADMIN PANEL ─── */
+#admin-trigger{position:fixed;bottom:30px;left:30px;width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--border);cursor:pointer;z-index:500;display:flex;align-items:center;justify-content:center;font-size:14px;opacity:0.3;transition:var(--transition)}
+#admin-trigger:hover{opacity:1;border-color:var(--accent)}
+/* login overlay */
+.admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(12px);z-index:3000;display:none;align-items:center;justify-content:center}
+.admin-overlay.open{display:flex}
+/* login box */
+.admin-login{background:var(--surface);border:1px solid var(--border-glow);border-radius:var(--radius-xl);padding:40px;width:min(400px,90vw);text-align:center}
+.admin-login h2{font-size:20px;font-weight:700;margin-bottom:6px}
+.admin-login p{font-size:12px;color:var(--text-3);font-family:var(--font-mono);margin-bottom:28px}
+.admin-login input{width:100%;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;font-size:14px;color:var(--text-1);outline:none;font-family:var(--font-mono);text-align:center;letter-spacing:4px;margin-bottom:14px;transition:var(--transition)}
+.admin-login input:focus{border-color:var(--accent)}
+.admin-login-btn{width:100%;background:linear-gradient(135deg,var(--accent),#4f46e5);color:#fff;border:none;padding:12px;border-radius:var(--radius-sm);font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font-main);transition:var(--transition)}
+.admin-login-btn:hover{opacity:0.9}
+.admin-login-err{font-size:12px;color:var(--pink);min-height:16px;margin-bottom:10px;font-family:var(--font-mono)}
+.admin-close-btn{margin-top:14px;background:transparent;border:none;color:var(--text-3);font-size:12px;cursor:pointer;font-family:var(--font-main)}
+/* admin panel */
+.admin-panel{background:var(--bg-1);border:1px solid var(--border-glow);border-radius:var(--radius-xl);width:min(860px,95vw);max-height:90vh;overflow:hidden;display:flex;flex-direction:column}
+.admin-header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border-bottom:1px solid var(--border);background:var(--surface)}
+.admin-header h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.admin-header-badge{font-family:var(--font-mono);font-size:10px;padding:3px 8px;background:#34d39920;border:1px solid #34d39940;color:var(--green);border-radius:20px}
+.admin-tabs{display:flex;gap:2px;padding:16px 28px 0;border-bottom:1px solid var(--border);background:var(--surface)}
+.admin-tab{padding:9px 18px;font-size:12.5px;font-weight:600;border:none;background:transparent;color:var(--text-3);cursor:pointer;border-bottom:2px solid transparent;font-family:var(--font-main);transition:var(--transition)}
+.admin-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.admin-tab:hover{color:var(--text-2)}
+.admin-body{overflow-y:auto;padding:28px;flex:1}
+.admin-section{display:none}
+.admin-section.active{display:block}
+/* fields */
+.admin-field{margin-bottom:18px}
+.admin-field label{display:block;font-size:11px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:var(--text-3);margin-bottom:6px;font-family:var(--font-mono)}
+.admin-field input,.admin-field textarea,.admin-field select{width:100%;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;font-size:13px;color:var(--text-1);outline:none;font-family:var(--font-mono);transition:var(--transition);resize:vertical}
+.admin-field input:focus,.admin-field textarea:focus{border-color:var(--accent)}
+.admin-field textarea{min-height:70px}
+.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* cards in admin */
+.admin-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px;margin-bottom:14px;position:relative}
+.admin-card-title{font-size:13px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.admin-card-del{background:transparent;border:1px solid #f472b630;color:var(--pink);border-radius:var(--radius-sm);padding:4px 10px;font-size:11px;cursor:pointer;font-family:var(--font-main);transition:var(--transition)}
+.admin-card-del:hover{background:#f472b615}
+/* add button */
+.admin-add-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:var(--accent-dim);border:1px solid var(--border-glow);border-radius:var(--radius-sm);font-size:12.5px;font-weight:600;color:var(--accent);cursor:pointer;font-family:var(--font-main);transition:var(--transition);margin-bottom:20px}
+.admin-add-btn:hover{background:#6366f125}
+/* save bar */
+.admin-save-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-top:1px solid var(--border);background:var(--surface)}
+.admin-save-btn{background:linear-gradient(135deg,var(--accent),#4f46e5);color:#fff;border:none;padding:10px 28px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-main);transition:var(--transition)}
+.admin-save-btn:hover{opacity:0.9}
+.admin-save-msg{font-size:12px;font-family:var(--font-mono);min-height:16px}
+.admin-logout{background:transparent;border:1px solid var(--border);color:var(--text-3);padding:8px 16px;border-radius:var(--radius-sm);font-size:12px;cursor:pointer;font-family:var(--font-main);transition:var(--transition)}
+.admin-logout:hover{border-color:var(--pink);color:var(--pink)}
 </style>
 </head>
 <body>
@@ -664,7 +716,6 @@ footer{border-top:1px solid var(--border);padding:40px;text-align:center}
         <div class="proj-links" id="links-agriproplus">
           <a href="https://github.com/srv-0" target="_blank" class="proj-link github" id="gh-agriproplus">⌥ GitHub</a>
           <a href="#" class="proj-link live" id="live-agriproplus">↗ Live Demo</a>
-          <button class="proj-link-edit" onclick="openLinkEditor('agriproplus','Agri ProPlus')">✏️ Edit Links</button>
         </div>
       </div>
 
@@ -688,7 +739,6 @@ footer{border-top:1px solid var(--border);padding:40px;text-align:center}
         <div class="proj-links" id="links-medcart">
           <a href="https://github.com/srv-0" target="_blank" class="proj-link github" id="gh-medcart">⌥ GitHub</a>
           <a href="#" class="proj-link live" id="live-medcart">↗ Live Demo</a>
-          <button class="proj-link-edit" onclick="openLinkEditor('medcart','MedCart')">✏️ Edit Links</button>
         </div>
       </div>
 
@@ -712,7 +762,6 @@ footer{border-top:1px solid var(--border);padding:40px;text-align:center}
         <div class="proj-links" id="links-delinquency">
           <a href="https://github.com/srv-0" target="_blank" class="proj-link github" id="gh-delinquency">⌥ GitHub</a>
           <a href="#" class="proj-link live" id="live-delinquency" style="display:none">↗ Live Demo</a>
-          <button class="proj-link-edit" onclick="openLinkEditor('delinquency','Delinquency Risk Analysis')">✏️ Edit Links</button>
         </div>
       </div>
 
@@ -736,7 +785,6 @@ footer{border-top:1px solid var(--border);padding:40px;text-align:center}
         <div class="proj-links" id="links-library">
           <a href="https://github.com/srv-0" target="_blank" class="proj-link github" id="gh-library">⌥ GitHub</a>
           <a href="#" class="proj-link live" id="live-library" style="display:none">↗ Live Demo</a>
-          <button class="proj-link-edit" onclick="openLinkEditor('library','Intelligent Library System')">✏️ Edit Links</button>
         </div>
       </div>
 
@@ -760,7 +808,6 @@ footer{border-top:1px solid var(--border);padding:40px;text-align:center}
         <div class="proj-links" id="links-atm">
           <a href="https://github.com/srv-0" target="_blank" class="proj-link github" id="gh-atm">⌥ GitHub</a>
           <a href="#" class="proj-link live" id="live-atm" style="display:none">↗ Live Demo</a>
-          <button class="proj-link-edit" onclick="openLinkEditor('atm','ATM Simulator')">✏️ Edit Links</button>
         </div>
       </div>
 
@@ -784,7 +831,6 @@ footer{border-top:1px solid var(--border);padding:40px;text-align:center}
         <div class="proj-links" id="links-tnp">
           <a href="https://github.com/srv-0" target="_blank" class="proj-link github" id="gh-tnp">⌥ GitHub</a>
           <a href="#" class="proj-link live" id="live-tnp" style="display:none">↗ Live Demo</a>
-          <button class="proj-link-edit" onclick="openLinkEditor('tnp','T&amp;P Cell Database')">✏️ Edit Links</button>
         </div>
       </div>
 
@@ -1280,7 +1326,7 @@ document.querySelectorAll('.filter-btn').forEach(btn=>{
 // SETUP: Go to https://formspree.io → create free account → New Form
 // Copy your form endpoint (looks like https://formspree.io/f/xyzabcde)
 // Paste it below to replace YOUR_FORMSPREE_ID
-const FORMSPREE_URL = 'https://formspree.io/f/YOUR_FORMSPREE_ID';
+function getFormspreeURL(){return window._formspreeURL||'https://formspree.io/f/YOUR_FORMSPREE_ID';}
 
 async function submitForm(){
   const name=document.getElementById('f-name').value.trim();
@@ -1291,14 +1337,14 @@ async function submitForm(){
   const btn=document.querySelector('.form-submit');
   if(!name||!email||!msg){msgEl.style.color='var(--pink)';msgEl.textContent='⚠ Please fill in name, email, and message.';return;}
   if(!email.includes('@')){msgEl.style.color='var(--pink)';msgEl.textContent='⚠ Please enter a valid email address.';return;}
-  if(FORMSPREE_URL.includes('YOUR_FORMSPREE_ID')){
+  if(getFormspreeURL().includes('YOUR_FORMSPREE_ID')){
     msgEl.style.color='var(--amber)';
     msgEl.textContent='⚠ Formspree not set up yet — see deployment guide below.';
     return;
   }
   btn.textContent='Sending...';btn.disabled=true;
   try{
-    const res=await fetch(FORMSPREE_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name,email,company,message:msg,_subject:`Portfolio contact from ${name}`})});
+    const res=await fetch(getFormspreeURL(),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name,email,company,message:msg,_subject:`Portfolio contact from ${name}`})});
     if(res.ok){
       msgEl.style.color='var(--green)';
       msgEl.textContent='✓ Message sent! I\'ll reply to '+email+' soon.';
@@ -1325,48 +1371,271 @@ async function submitForm(){
 // To:                         https://drive.google.com/uc?export=download&id=FILE_ID
 function downloadResume(e){
   e.preventDefault();
-  const resumeURL='YOUR_GOOGLE_DRIVE_RESUME_LINK'; // ← paste your link here
-  if(resumeURL.includes('YOUR_')){
-    alert('Resume link not set yet.\n\nTo set it up:\n1. Upload your PDF to Google Drive\n2. Right-click → Share → Anyone with link\n3. Copy the link\n4. Paste it in downloadResume() in the HTML file');
+  const resumeURL=window._resumeURL||'';
+  if(!resumeURL){
+    alert('Resume URL not set.\n\nGo to Admin Panel (⚙ bottom-left) → Settings → paste your Google Drive link.');
     return;
   }
   window.open(resumeURL,'_blank');
 }
 
-// ── LINK EDITOR ──
-let currentProjectId=null;
-function openLinkEditor(pid,pname){
-  currentProjectId=pid;
-  document.getElementById('modal-proj-title').textContent='Edit Links — '+pname;
-  const ghEl=document.getElementById('gh-'+pid);
-  const liveEl=document.getElementById('live-'+pid);
-  document.getElementById('modal-gh').value=ghEl?ghEl.href:'';
-  document.getElementById('modal-live').value=(liveEl&&liveEl.href!==window.location.href)?liveEl.href:'';
-  document.getElementById('link-modal').classList.add('open');
+// ── ADMIN PANEL ──
+// Default password is: srv2025  (change it in Settings tab after first login)
+const ADMIN_PW_KEY='portfolio_admin_pw';
+const RESUME_KEY='portfolio_resume_url';
+const FORMSPREE_KEY='portfolio_formspree';
+
+function getAdminPw(){return localStorage.getItem(ADMIN_PW_KEY)||'srv2025';}
+let adminUnlocked=false;
+
+function adminOpen(){
+  document.getElementById('admin-overlay').classList.add('open');
+  document.getElementById('admin-pw-input').value='';
+  document.getElementById('admin-login-err').textContent='';
 }
-function closeLinkEditor(){
-  document.getElementById('link-modal').classList.remove('open');
-  currentProjectId=null;
+function adminClose(){
+  document.getElementById('admin-overlay').classList.remove('open');
 }
-function saveLinkEditor(){
-  const pid=currentProjectId;if(!pid)return;
-  const gh=document.getElementById('modal-gh').value.trim();
-  const live=document.getElementById('modal-live').value.trim();
-  const ghEl=document.getElementById('gh-'+pid);
-  const liveEl=document.getElementById('live-'+pid);
-  if(ghEl&&gh){ghEl.href=gh;ghEl.style.display='';}
-  else if(ghEl&&!gh){ghEl.style.display='none';}
-  if(liveEl&&live){liveEl.href=live;liveEl.style.display='';}
-  else if(liveEl){liveEl.style.display='none';}
-  closeLinkEditor();
+function adminLogin(){
+  const pw=document.getElementById('admin-pw-input').value;
+  if(pw===getAdminPw()){
+    adminUnlocked=true;
+    document.getElementById('admin-login-box').style.display='none';
+    document.getElementById('admin-panel').style.display='flex';
+    document.getElementById('admin-panel').style.flexDirection='column';
+    initLinksTab();
+    loadSettings();
+  } else {
+    document.getElementById('admin-login-err').textContent='✗ Incorrect password';
+    document.getElementById('admin-pw-input').value='';
+    document.getElementById('admin-pw-input').focus();
+  }
 }
-document.getElementById('link-modal').addEventListener('click',function(e){if(e.target===this)closeLinkEditor();});
+function adminLogout(){
+  adminUnlocked=false;
+  document.getElementById('admin-login-box').style.display='block';
+  document.getElementById('admin-panel').style.display='none';
+  adminClose();
+}
+function switchTab(name){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+// ── LINKS TAB ──
+const PROJECT_IDS=[
+  {id:'agriproplus',name:'Agri ProPlus'},
+  {id:'medcart',name:'MedCart'},
+  {id:'delinquency',name:'Delinquency Risk Analysis'},
+  {id:'library',name:'Intelligent Library System'},
+  {id:'atm',name:'ATM Simulator'},
+  {id:'tnp',name:'T&P Cell Database'}
+];
+function initLinksTab(){
+  const container=document.getElementById('links-editor-list');
+  container.innerHTML='';
+  PROJECT_IDS.forEach(p=>{
+    const ghEl=document.getElementById('gh-'+p.id);
+    const liveEl=document.getElementById('live-'+p.id);
+    const ghVal=ghEl&&ghEl.href!==window.location.href?ghEl.href:'';
+    const liveVal=liveEl&&liveEl.href!=='#'&&liveEl.href!==window.location.href?liveEl.href:'';
+    container.innerHTML+=`<div class="admin-card">
+      <div class="admin-card-title">${p.name}</div>
+      <div class="admin-row">
+        <div class="admin-field"><label>GitHub URL</label><input type="url" id="lnk-gh-${p.id}" value="${ghVal}" placeholder="https://github.com/srv-0/repo-name"/></div>
+        <div class="admin-field"><label>Live Demo URL (optional)</label><input type="url" id="lnk-live-${p.id}" value="${liveVal}" placeholder="https://yourproject.vercel.app"/></div>
+      </div>
+    </div>`;
+  });
+}
+function applyLinks(){
+  PROJECT_IDS.forEach(p=>{
+    const gh=(document.getElementById('lnk-gh-'+p.id)||{}).value||'';
+    const live=(document.getElementById('lnk-live-'+p.id)||{}).value||'';
+    const ghEl=document.getElementById('gh-'+p.id);
+    const liveEl=document.getElementById('live-'+p.id);
+    if(ghEl){if(gh){ghEl.href=gh;ghEl.style.display='';}else{ghEl.style.display='none';}}
+    if(liveEl){if(live){liveEl.href=live;liveEl.style.display='';}else{liveEl.style.display='none';}}
+  });
+}
+
+// ── ADD NEW PROJECT ──
+let newProjCount=0;
+function addNewProject(){
+  newProjCount++;
+  const id='newproj'+newProjCount;
+  const div=document.createElement('div');
+  div.className='admin-card';div.id='npcard-'+id;
+  div.innerHTML=`<div class="admin-card-title">New Project #${newProjCount} <button class="admin-card-del" onclick="document.getElementById('npcard-${id}').remove()">✕ Remove</button></div>
+    <div class="admin-row">
+      <div class="admin-field"><label>Project Title</label><input type="text" id="${id}-title" placeholder="My Awesome Project"/></div>
+      <div class="admin-field"><label>Subtitle / Type</label><input type="text" id="${id}-sub" placeholder="Machine Learning · Python"/></div>
+    </div>
+    <div class="admin-field"><label>Description</label><textarea id="${id}-desc" placeholder="What does this project do? Keep it 1-2 sentences."></textarea></div>
+    <div class="admin-row">
+      <div class="admin-field"><label>GitHub URL</label><input type="url" id="${id}-gh" placeholder="https://github.com/srv-0/project"/></div>
+      <div class="admin-field"><label>Live Demo URL (optional)</label><input type="url" id="${id}-live" placeholder="https://project.vercel.app"/></div>
+    </div>
+    <div class="admin-field"><label>Technologies (comma separated)</label><input type="text" id="${id}-tech" placeholder="Python, TensorFlow, React, MongoDB"/></div>
+    <div class="admin-field"><label>Key Outcomes (one per line)</label><textarea id="${id}-outcomes" placeholder="Achieved 95% accuracy on test dataset&#10;Deployed on Vercel with 100ms response time"></textarea></div>
+    <div class="admin-row">
+      <div class="admin-field"><label>Category Tag</label>
+        <select id="${id}-tag">
+          <option value="ml">Machine Learning</option>
+          <option value="fullstack">Full Stack</option>
+          <option value="data">Data Analytics</option>
+          <option value="backend">Backend</option>
+        </select>
+      </div>
+      <div class="admin-field"><label>Emoji Icon</label><input type="text" id="${id}-emoji" placeholder="🤖" maxlength="2"/></div>
+    </div>`;
+  document.getElementById('new-projects-list').appendChild(div);
+}
+function applyNewProjects(){
+  for(let i=1;i<=newProjCount;i++){
+    const id='newproj'+i;
+    const card=document.getElementById('npcard-'+id);
+    if(!card)continue;
+    const title=(document.getElementById(id+'-title')||{}).value||'';
+    if(!title)continue;
+    const sub=(document.getElementById(id+'-sub')||{}).value||'';
+    const desc=(document.getElementById(id+'-desc')||{}).value||'';
+    const gh=(document.getElementById(id+'-gh')||{}).value||'';
+    const live=(document.getElementById(id+'-live')||{}).value||'';
+    const techRaw=(document.getElementById(id+'-tech')||{}).value||'';
+    const outcomesRaw=(document.getElementById(id+'-outcomes')||{}).value||'';
+    const tag=(document.getElementById(id+'-tag')||{}).value||'fullstack';
+    const emoji=(document.getElementById(id+'-emoji')||{}).value||'📁';
+    const techs=techRaw.split(',').filter(t=>t.trim()).map(t=>`<span class="tech-tag">${t.trim()}</span>`).join('');
+    const outcomes=outcomesRaw.split('
+').filter(o=>o.trim()).map(o=>`<div class="outcome">${o.trim()}</div>`).join('');
+    const liveBtn=live?`<a href="${live}" target="_blank" class="proj-link live">↗ Live Demo</a>`:'';
+    const ghBtn=gh?`<a href="${gh}" target="_blank" class="proj-link github">⌥ GitHub</a>`:'';
+    const html=`<div class="proj-card reveal visible" data-tags="${tag}">
+      <div class="proj-header">
+        <div><div class="proj-title">${title}</div><div class="proj-subtitle">${sub}</div></div>
+        <div style="font-size:28px">${emoji}</div>
+      </div>
+      <p class="proj-desc">${desc}</p>
+      <div class="proj-outcomes">${outcomes}</div>
+      <div class="proj-techs">${techs}</div>
+      <div class="proj-links">${ghBtn}${liveBtn}</div>
+    </div>`;
+    document.getElementById('projects-grid').insertAdjacentHTML('beforeend',html);
+  }
+  document.getElementById('new-projects-list').innerHTML='';
+  newProjCount=0;
+}
+
+// ── ADD NEW EXPERIENCE ──
+let newExpCount=0;
+function addNewExperience(){
+  newExpCount++;
+  const id='newexp'+newExpCount;
+  const div=document.createElement('div');
+  div.className='admin-card';div.id='necard-'+id;
+  div.innerHTML=`<div class="admin-card-title">New Experience #${newExpCount} <button class="admin-card-del" onclick="document.getElementById('necard-${id}').remove()">✕ Remove</button></div>
+    <div class="admin-row">
+      <div class="admin-field"><label>Role / Position</label><input type="text" id="${id}-role" placeholder="Data Science Intern"/></div>
+      <div class="admin-field"><label>Company</label><input type="text" id="${id}-company" placeholder="Google, Deloitte, ZS Associates..."/></div>
+    </div>
+    <div class="admin-row">
+      <div class="admin-field"><label>Period</label><input type="text" id="${id}-period" placeholder="Jun 2025 – Aug 2025"/></div>
+      <div class="admin-field"><label>Skills (comma separated)</label><input type="text" id="${id}-skills" placeholder="Python, SQL, Power BI"/></div>
+    </div>
+    <div class="admin-field"><label>Achievements (one per line — use numbers for impact)</label>
+      <textarea id="${id}-ach" placeholder="Built ML pipeline reducing processing time by 40%&#10;Delivered weekly reports to 5+ stakeholders"></textarea></div>`;
+  document.getElementById('new-experience-list').appendChild(div);
+}
+function applyNewExperience(){
+  for(let i=1;i<=newExpCount;i++){
+    const id='newexp'+i;
+    const card=document.getElementById('necard-'+id);
+    if(!card)continue;
+    const role=(document.getElementById(id+'-role')||{}).value||'';
+    if(!role)continue;
+    const company=(document.getElementById(id+'-company')||{}).value||'';
+    const period=(document.getElementById(id+'-period')||{}).value||'';
+    const skillsRaw=(document.getElementById(id+'-skills')||{}).value||'';
+    const achRaw=(document.getElementById(id+'-ach')||{}).value||'';
+    const skills=skillsRaw.split(',').filter(s=>s.trim()).map(s=>`<span class="tech-tag">${s.trim()}</span>`).join('');
+    const ach=achRaw.split('
+').filter(a=>a.trim()).map(a=>`<li>${a.trim()}</li>`).join('');
+    const html=`<div class="timeline-item reveal visible">
+      <div class="timeline-dot" style="background:var(--green);box-shadow:0 0 0 3px var(--bg-0),0 0 0 5px var(--green)"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div><div class="timeline-role">${role}</div><div class="timeline-company">${company}</div></div>
+          <div class="timeline-period">${period}</div>
+        </div>
+        <ul class="timeline-achievements">${ach}</ul>
+        <div class="timeline-skills">${skills}</div>
+      </div>
+    </div>`;
+    document.querySelector('.timeline').insertAdjacentHTML('afterbegin',html);
+  }
+  document.getElementById('new-experience-list').innerHTML='';
+  newExpCount=0;
+}
+
+// ── SETTINGS ──
+function loadSettings(){
+  const resumeUrl=localStorage.getItem(RESUME_KEY)||'';
+  const formspreeId=localStorage.getItem(FORMSPREE_KEY)||'';
+  if(document.getElementById('set-resume'))document.getElementById('set-resume').value=resumeUrl;
+  if(document.getElementById('set-formspree'))document.getElementById('set-formspree').value=formspreeId;
+}
+function applySettings(){
+  const resume=(document.getElementById('set-resume')||{}).value||'';
+  const formspree=(document.getElementById('set-formspree')||{}).value||'';
+  const newpw=(document.getElementById('set-newpw')||{}).value||'';
+  const confirmpw=(document.getElementById('set-confirmpw')||{}).value||'';
+  if(resume)localStorage.setItem(RESUME_KEY,resume);
+  if(formspree)localStorage.setItem(FORMSPREE_KEY,formspree);
+  if(newpw){
+    if(newpw.length<6){showSaveMsg('✗ Password must be 6+ characters','var(--pink)');return;}
+    if(newpw!==confirmpw){showSaveMsg('✗ Passwords do not match','var(--pink)');return;}
+    localStorage.setItem(ADMIN_PW_KEY,newpw);
+    document.getElementById('set-newpw').value='';
+    document.getElementById('set-confirmpw').value='';
+  }
+}
+
+// ── APPLY ALL ──
+function adminApply(){
+  applyLinks();
+  applyNewProjects();
+  applyNewExperience();
+  applySettings();
+  // update resume URL if saved
+  const savedResume=localStorage.getItem(RESUME_KEY);
+  if(savedResume)window._resumeURL=savedResume;
+  // update formspree if saved
+  const savedFsp=localStorage.getItem(FORMSPREE_KEY);
+  if(savedFsp)window._formspreeURL='https://formspree.io/f/'+savedFsp;
+  showSaveMsg('✓ All changes applied successfully!','var(--green)');
+  setTimeout(()=>showSaveMsg('',''),3500);
+}
+function showSaveMsg(msg,color){
+  const el=document.getElementById('admin-save-msg');
+  if(el){el.textContent=msg;el.style.color=color;}
+}
+
+// close on backdrop click
+document.addEventListener('click',function(e){
+  if(e.target.id==='admin-overlay')adminClose();
+});
+// load saved settings on page load
+window.addEventListener('load',()=>{
+  const savedResume=localStorage.getItem(RESUME_KEY);
+  if(savedResume)window._resumeURL=savedResume;
+  const savedFsp=localStorage.getItem(FORMSPREE_KEY);
+  if(savedFsp)window._formspreeURL='https://formspree.io/f/'+savedFsp;
+});
 </script>
 
-<!-- LINK EDITOR MODAL -->
-<div class="modal-backdrop" id="link-modal">
-  <div class="modal-box">
-    <div class="modal-title" id="modal-proj-title">Edit Project Links</div>
     <div class="modal-sub">// paste your URLs below — leave blank to hide</div>
     <div class="modal-field">
       <label>GitHub Repository URL</label>
@@ -1384,5 +1653,90 @@ document.getElementById('link-modal').addEventListener('click',function(e){if(e.
     </div>
   </div>
 </div>
+
+<!-- ADMIN TRIGGER -->
+<div id="admin-trigger" onclick="adminOpen()" title="Admin">⚙</div>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="admin-overlay">
+
+  <!-- LOGIN BOX -->
+  <div class="admin-login" id="admin-login-box">
+    <h2>🔐 Admin Access</h2>
+    <p>// enter your password to edit portfolio</p>
+    <input type="password" id="admin-pw-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()"/>
+    <div class="admin-login-err" id="admin-login-err"></div>
+    <button class="admin-login-btn" onclick="adminLogin()">Unlock Panel</button>
+    <button class="admin-close-btn" onclick="adminClose()">Cancel</button>
+  </div>
+
+  <!-- ADMIN PANEL (shown after login) -->
+  <div class="admin-panel" id="admin-panel" style="display:none">
+    <div class="admin-header">
+      <h2>⚡ Portfolio Admin <span class="admin-header-badge">UNLOCKED</span></h2>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="admin-logout" onclick="adminLogout()">Lock &amp; Exit</button>
+        <button style="background:transparent;border:none;color:var(--text-3);font-size:20px;cursor:pointer;line-height:1" onclick="adminClose()">×</button>
+      </div>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab('projects')">🗂 Projects</button>
+      <button class="admin-tab" onclick="switchTab('experience')">💼 Experience</button>
+      <button class="admin-tab" onclick="switchTab('links')">🔗 Project Links</button>
+      <button class="admin-tab" onclick="switchTab('settings')">⚙ Settings</button>
+    </div>
+    <div class="admin-body">
+
+      <!-- PROJECTS TAB -->
+      <div class="admin-section active" id="tab-projects">
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:20px;line-height:1.6">Add new projects below. They'll appear as new cards in the Projects section instantly when you click Apply Changes.</p>
+        <div id="new-projects-list"></div>
+        <button class="admin-add-btn" onclick="addNewProject()">＋ Add New Project</button>
+      </div>
+
+      <!-- EXPERIENCE TAB -->
+      <div class="admin-section" id="tab-experience">
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:20px;line-height:1.6">Add new experience entries to your timeline. Fill in the details and click Apply Changes.</p>
+        <div id="new-experience-list"></div>
+        <button class="admin-add-btn" onclick="addNewExperience()">＋ Add New Experience</button>
+      </div>
+
+      <!-- LINKS TAB -->
+      <div class="admin-section" id="tab-links">
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:20px;line-height:1.6">Update GitHub and Live Demo links for each project.</p>
+        <div id="links-editor-list"></div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div class="admin-section" id="tab-settings">
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:24px;line-height:1.6">Update global portfolio settings.</p>
+        <div class="admin-field">
+          <label>Resume Download URL</label>
+          <input type="url" id="set-resume" placeholder="https://drive.google.com/uc?export=download&id=YOUR_FILE_ID"/>
+          <div style="font-size:11px;color:var(--text-3);margin-top:5px;font-family:var(--font-mono)">Google Drive: Share file → Get link → change /view to /uc?export=download</div>
+        </div>
+        <div class="admin-field">
+          <label>Formspree Contact Form ID</label>
+          <input type="text" id="set-formspree" placeholder="xyzabcde (just the ID part)"/>
+          <div style="font-size:11px;color:var(--text-3);margin-top:5px;font-family:var(--font-mono)">Get free ID at formspree.io → New Form</div>
+        </div>
+        <div class="admin-field">
+          <label>Change Admin Password</label>
+          <input type="password" id="set-newpw" placeholder="new password (min 6 chars)"/>
+        </div>
+        <div class="admin-field">
+          <label>Confirm New Password</label>
+          <input type="password" id="set-confirmpw" placeholder="repeat new password"/>
+        </div>
+      </div>
+
+    </div>
+    <div class="admin-save-bar">
+      <div class="admin-save-msg" id="admin-save-msg"></div>
+      <button class="admin-save-btn" onclick="adminApply()">⚡ Apply Changes</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
