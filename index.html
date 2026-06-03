@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<meta name="description" content="Saurav Singh - Data Scientist & Data Analyst | NIT Delhi | Portfolio"/>
-<meta name="keywords" content="Saurav Singh, Data Science, Data Analytics, Machine Learning, NIT Delhi, Python, SQL"/>
-<meta property="og:title" content="Saurav Singh | Data Scientist & Analyst"/>
-<meta property="og:description" content="NIT Delhi undergrad passionate about data science, ML, and building intelligent systems."/>
-<title>Saurav Singh | Data Scientist & Analyst</title>
+<meta name="description" content="Saurav Singh - Data Scientist & ML Engineer | NIT Delhi | Portfolio"/>
+<meta name="keywords" content="Saurav Singh, Data Science, Machine Learning, Data Engineering, AI, NIT Delhi, Python, SQL"/>
+<meta property="og:title" content="Saurav Singh | Data Scientist & ML Engineer"/>
+<meta property="og:description" content="NIT Delhi engineer building intelligent systems at the intersection of ML, data engineering, and full-stack development."/>
+<title>Saurav Singh | Data Scientist & ML Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
@@ -91,7 +91,7 @@ section{padding:100px 0}
 .noise-bg{position:fixed;inset:0;z-index:-1;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");background-size:200px}
 
 /* ─── HERO ─── */
-#hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:80px}
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:100px;padding-bottom:60px}
 .hero-orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat 8s ease-in-out infinite}
 .orb-1{width:500px;height:500px;background:radial-gradient(circle,#6366f120,transparent 70%);top:-10%;left:-5%}
@@ -479,7 +479,7 @@ footer{border-top:1px solid var(--border);padding:40px;text-align:center}
           <span style="background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Singh</span>
         </h1>
         <div class="hero-typing" id="typing-text"><span id="typed"></span><span class="cursor"></span></div>
-        <p class="hero-desc">Engineering undergraduate at <strong style="color:var(--text-1)">NIT Delhi</strong> passionate about transforming raw data into actionable insights. Bridging the gap between <strong style="color:var(--accent-2)">engineering intuition</strong> and <strong style="color:var(--cyan)">data-driven decision making</strong>.</p>
+        <p class="hero-desc">Engineering undergraduate at <strong style="color:var(--text-1)">NIT Delhi</strong> building intelligent systems at the intersection of <strong style="color:var(--accent-2)">machine learning</strong>, <strong style="color:var(--cyan)">data engineering</strong>, and <strong style="color:var(--violet)">full-stack development</strong>. Turning raw data into production-ready solutions.</p>
         <div class="hero-btns">
           <a href="#projects" class="btn-primary">View Projects →</a>
           <a href="#" onclick="downloadResume(event)" class="btn-secondary">↓ Download Resume</a>
@@ -566,8 +566,8 @@ footer{border-top:1px solid var(--border);padding:40px;text-align:center}
           <p>From LSTM neural networks to React frontends and Node.js backends — I architect end-to-end systems that bridge data intelligence with user-facing products.</p>
         </div>
         <div class="about-card">
-          <h4>📊 Business-Aware</h4>
-          <p>Delivered KPI dashboards and business requirement documents to non-technical stakeholders, reducing EDA effort by 30% using GenAI-assisted analysis at Tata Group simulation.</p>
+          <h4>📊 Systems Thinker</h4>
+          <p>Trained to decompose complex engineering problems into measurable components — applied to EDA, pipeline design, model evaluation, and production deployments.</p>
         </div>
         <div class="about-card">
           <h4>🏆 Award Winner</h4>
@@ -1137,7 +1137,7 @@ footer{border-top:1px solid var(--border);padding:40px;text-align:center}
     <div class="contact-grid">
       <div class="reveal">
         <h3>Open to Opportunities</h3>
-        <p>I'm actively seeking internships and roles in <strong style="color:var(--accent)">Data Science</strong>, <strong style="color:var(--cyan)">Data Analytics</strong>, <strong style="color:var(--violet)">Machine Learning Engineering</strong>, and <strong style="color:var(--amber)">Business Intelligence</strong>. Based in Delhi, open to remote.</p>
+        <p>I'm actively seeking internships and roles in <strong style="color:var(--accent)">Data Science</strong>, <strong style="color:var(--cyan)">Data Engineering</strong>, <strong style="color:var(--violet)">Machine Learning</strong>, and <strong style="color:var(--green)">AI / Analytics Engineering</strong>. Based in Delhi, open to remote.</p>
         <div class="contact-links">
           <a href="mailto:sauravsingh1216@gmail.com" class="contact-link">
             <div class="contact-link-icon" style="background:#6366f120">✉️</div>
@@ -1217,7 +1217,7 @@ window.addEventListener('scroll',()=>{
 });
 
 // ── TYPING EFFECT ──
-const phrases=['Data Scientist','Data Analyst','ML Engineer','Full Stack Developer','Business Intelligence Analyst'];
+const phrases=['Data Scientist','Data Engineer','ML Engineer','Data Analyst','AI & Analytics Engineer'];
 let pi=0,ci=0,deleting=false;
 function startTyping(){
   const el=document.getElementById('typed');
